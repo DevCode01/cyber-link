@@ -8,3 +8,4 @@ dist/
 *.exe
 zig-cache/
 zig-out/
+.zig-cache/

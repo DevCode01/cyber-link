@@ -1,17 +1,30 @@
 # Cyber Link
 
-**Data** · **Python**
+**Python** · **v0.1.0**
 
-_Price tracker that monitors and alerts on changes_
+_JSON validator, formatter and minifier for the command line_
 
-## Usage
+---
+
+## Features
+
+- Validates JSON from a file or stdin
+- Pretty-prints with configurable indentation
+- Minify mode for compact output
+
+## Installation
 
 ```bash
 git clone https://github.com/DevCode01/cyber-link.git
 cd cyber-link
 ```
 
-## About
+## Usage
 
-Part of the **Daily Random Project** series.
-*Generated on 2026-07-18*
+```bash
+cat data.json | ./cyber-link.py --indent 2
+```
+
+## License
+
+MIT

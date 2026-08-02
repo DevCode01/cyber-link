@@ -1,21 +1,33 @@
 #!/usr/bin/env python3
-"""$name - $DESC"""
+# Validate, format and minify JSON from a file or stdin.
 import argparse
+import json
 import sys
 
 
 def main():
-    parser = argparse.ArgumentParser(description="$DESC")
-    parser.add_argument("input", nargs="?", help="Input to process")
-    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
+    parser = argparse.ArgumentParser(description="JSON formatter and validator")
+    parser.add_argument("file", nargs="?", help="JSON file (reads stdin if omitted)")
+    parser.add_argument("-i", "--indent", type=int, default=2, help="Indent spaces (default: 2)")
+    parser.add_argument("-m", "--minify", action="store_true", help="Minify instead of pretty-print")
     args = parser.parse_args()
 
-    if args.verbose:
-        print(f"[INFO] $NAME v0.1.0")
-        print(f"[INFO] Processing: {args.input or 'stdin'}")
+    try:
+        if args.file:
+            with open(args.file, encoding="utf-8") as f:
+                data = json.load(f)
+        else:
+            data = json.load(sys.stdin)
+    except json.JSONDecodeError as e:
+        print(f"Invalid JSON: {e}", file=sys.stderr)
+        return 1
 
-    print("$NAME is ready! Run with --help for usage.")
+    if args.minify:
+        print(json.dumps(data, separators=(",", ":")))
+    else:
+        print(json.dumps(data, indent=args.indent, ensure_ascii=False))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
